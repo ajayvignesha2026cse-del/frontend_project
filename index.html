@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to BookMyShowcase as a User to browse movies, theatres, and pick seats, or as an Admin to manage shows.">
+  <title>Sign In — BookMyShowcase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="BookMyShowcase Home">
+        <img src="assets/logo.svg" alt="" class="navbar__logo" width="36" height="36">
+        <span>BookMy<span class="navbar__brand-accent">Showcase</span></span>
+      </a>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg id="theme-icon-moon" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle__label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="notice-banner" class="notice-banner" role="status" aria-live="polite" hidden>
+    <div class="container notice-banner__inner">
+      <p id="notice-banner-text"></p>
+      <button type="button" id="notice-banner-close" class="notice-banner__close" aria-label="Dismiss notice">Dismiss</button>
+    </div>
+  </div>
+
+  <main class="auth-page">
+    <div class="container auth-layout">
+      <section class="auth-showcase" aria-labelledby="auth-showcase-heading">
+        <div>
+          <span class="auth-showcase__badge">Movies &bull; Theatres &bull; Live Seats</span>
+          <h1 id="auth-showcase-heading" class="auth-showcase__title">
+            Your Cinema &amp; Showtime Pass Starts Here
+          </h1>
+          <p class="auth-showcase__subtitle">
+            Sign in as a Customer to browse trending movies, compare nearby theatres, pick exact seats on an interactive map, and download instant QR passes—or sign in as an Admin to manage shows and bookings.
+          </p>
+        </div>
+
+        <ul class="auth-showcase__features">
+          <li class="auth-showcase__feature">1. Browse Now-Showing Movies &amp; Genres</li>
+          <li class="auth-showcase__feature">2. Choose Theatres &amp; Live Showtimes</li>
+          <li class="auth-showcase__feature">3. Pick Classic or VIP Recliner Seats</li>
+          <li class="auth-showcase__feature">4. Admin Portal for Movies, Theatres &amp; Revenue</li>
+        </ul>
+      </section>
+
+      <section class="auth-card" aria-labelledby="auth-card-heading">
+        <h2 id="auth-card-heading" class="auth-card__title">Sign In to Continue</h2>
+        <p id="auth-card-subtitle" class="auth-card__subtitle">
+          Choose your account role below to access BookMyShowcase.
+        </p>
+
+        <div class="role-tabs" role="tablist" aria-label="Account role">
+          <button
+            type="button"
+            id="tab-user"
+            class="role-tabs__btn"
+            role="tab"
+            aria-selected="true"
+            data-role="user"
+          >User Sign In</button>
+          <button
+            type="button"
+            id="tab-admin"
+            class="role-tabs__btn"
+            role="tab"
+            aria-selected="false"
+            data-role="admin"
+          >Admin Sign In</button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div id="auth-error-alert" class="auth-alert" role="alert" aria-live="assertive" hidden></div>
+
+          <div class="form-field" id="field-auth-email">
+            <label for="auth-email" class="form-field__label">
+              <span>Email Address</span>
+              <span class="form-field__required">Required</span>
+            </label>
+            <input
+              type="email"
+              id="auth-email"
+              name="email"
+              class="form-field__input"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+              aria-describedby="auth-email-error"
+              aria-invalid="false"
+            >
+            <p id="auth-email-error" class="form-field__error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field" id="field-auth-password">
+            <label for="auth-password" class="form-field__label">
+              <span>Password</span>
+              <span class="form-field__required">Min 6 characters</span>
+            </label>
+            <input
+              type="password"
+              id="auth-password"
+              name="password"
+              class="form-field__input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+              aria-describedby="auth-password-error"
+              aria-invalid="false"
+            >
+            <p id="auth-password-error" class="form-field__error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn btn--primary btn--full" disabled>
+            Sign In as User
+          </button>
+        </form>
+
+        <aside class="auth-demo-box" aria-label="Demo credentials">
+          <p class="auth-demo-box__title" id="demo-box-title">Demo User Credentials</p>
+          <p class="auth-demo-box__creds" id="demo-box-creds">
+            Email: user@bookmyshowcase.com<br>
+            Password: User@123
+          </p>
+          <button type="button" id="fill-demo-btn" class="btn btn--secondary btn--sm">
+            Fill Demo Credentials
+          </button>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <p>&copy; 2026 BookMyShowcase. All rights reserved.</p>
+        <p>Role-based User &amp; Admin ticket portal.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

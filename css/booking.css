@@ -1,0 +1,584 @@
+/* ==========================================================================
+   BookMyShowcase — Movie List, Theatre List, Seat Map & Checkout
+   ========================================================================== */
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.flow-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.flow-step--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .flow-step--active {
+  color: var(--color-indigo-400);
+}
+
+.flow-step--done {
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.flow-step__num {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.flow-step--active .flow-step__num {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.flow-step--done .flow-step__num {
+  background-color: var(--color-success-border);
+  color: #ffffff;
+}
+
+/* Filter Bar */
+.section-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-pill {
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.filter-pill--active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Movie Cards Grid */
+.movies-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.movie-card--selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.28), var(--shadow-md);
+}
+
+.movie-card__poster {
+  padding: var(--space-5);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 8.5rem;
+  position: relative;
+}
+
+.movie-card__poster--indigo {
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+}
+
+.movie-card__poster--rose {
+  background: linear-gradient(135deg, #881337 0%, #e11d48 100%);
+}
+
+.movie-card__poster--violet {
+  background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
+}
+
+.movie-card__poster--amber {
+  background: linear-gradient(135deg, #78350f 0%, #d97706 100%);
+}
+
+.movie-card__poster--emerald {
+  background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+}
+
+.movie-card__poster--cyan {
+  background: linear-gradient(135deg, #164e63 0%, #0284c7 100%);
+}
+
+.movie-card__poster-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.movie-card__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.movie-card__rating {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+.movie-card__poster-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: var(--space-4);
+}
+
+.movie-card__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex-grow: 1;
+}
+
+.movie-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.movie-card__chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+}
+
+.movie-card__tagline {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  flex-grow: 1;
+}
+
+.movie-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.movie-card__price {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .movie-card__price {
+  color: var(--color-indigo-400);
+}
+
+.movie-card__cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* Theatre List */
+.theatres-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.theatre-card {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.theatre-card--selected {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.theatre-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.theatre-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.theatre-card__name {
+  font-size: 1.12rem;
+}
+
+.theatre-card__screen {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .theatre-card__screen {
+  color: var(--color-indigo-400);
+}
+
+.theatre-card__location {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.theatre-card__amenities {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.showtimes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.showtime-pill {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.showtime-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.showtime-pill--selected {
+  background: linear-gradient(135deg, var(--color-indigo-700), var(--color-accent-600));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Interactive Seat Map */
+.seat-section__panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.seat-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seat-legend__swatch {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.3rem;
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+}
+
+.seat-legend__swatch--vip {
+  border-color: var(--color-accent-500);
+  background-color: var(--color-accent-soft);
+}
+
+.seat-legend__swatch--selected {
+  border-color: var(--color-indigo-600);
+  background-color: var(--color-indigo-600);
+}
+
+.seat-legend__swatch--booked {
+  border-color: var(--color-neutral-400);
+  background-color: var(--color-neutral-300);
+  opacity: 0.6;
+}
+
+[data-theme="dark"] .seat-legend__swatch--booked {
+  background-color: var(--color-neutral-700);
+  border-color: var(--color-neutral-600);
+}
+
+.screen-indicator {
+  max-width: 28rem;
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.screen-indicator__arc {
+  height: 0.55rem;
+  border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(90deg, transparent, var(--color-indigo-500), var(--color-accent-500), transparent);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  margin-bottom: var(--space-2);
+}
+
+.screen-indicator__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.seat-map-scroll {
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 30rem;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seat-row__label {
+  width: 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.seat-row__group {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.seat-row__aisle {
+  width: 1.4rem;
+}
+
+.seat-btn {
+  width: 2.25rem;
+  height: 2.15rem;
+  border-radius: 0.45rem 0.45rem 0.25rem 0.25rem;
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.seat-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.seat-btn--vip {
+  border-color: var(--color-accent-500);
+  background-color: var(--color-accent-soft);
+}
+
+.seat-btn--selected {
+  background: linear-gradient(135deg, var(--color-indigo-600), var(--color-accent-600));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.seat-btn--booked {
+  background-color: var(--color-neutral-300);
+  border-color: var(--color-neutral-400);
+  color: var(--color-neutral-600);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .seat-btn--booked {
+  background-color: var(--color-neutral-700);
+  border-color: var(--color-neutral-600);
+  color: var(--color-neutral-400);
+}
+
+.seat-feedback {
+  text-align: center;
+  margin-top: var(--space-4);
+  min-height: 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.selected-seats-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.seat-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.58rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+[data-theme="dark"] .seat-chip {
+  color: var(--color-indigo-400);
+}
+
+.section-placeholder {
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 480px) {
+  .seat-section__panel {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 768px) {
+  .flow-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .section-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theatres-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .movies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

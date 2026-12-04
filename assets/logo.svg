@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="bms-logo-grad" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 12a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v7.2a4.8 4.8 0 0 0 0 9.6V36a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-7.2a4.8 4.8 0 0 0 0-9.6V12Z" fill="url(#bms-logo-grad)"/>
+  <path d="M18 14v20" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M29.5 17.5 31.3 21.8l4.7.4-3.6 3.1 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3.1 4.7-.4 1.8-4.3Z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   BookMyShowcase — Event Category Hub Styles
+   ========================================================================== */
+
+.hub-hero {
+  padding-block: var(--space-10) var(--space-8);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.12), transparent 40%),
+    var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hub-hero__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: var(--space-2);
+}
+
+.hub-hero__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.category-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.category-card__icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+}
+
+.category-card__count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .category-card__count {
+  color: var(--color-indigo-400);
+}
+
+.category-card__title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.category-card__desc {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+  flex-grow: 1;
+}
+
+.category-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.category-card__price {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.category-card__cta {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

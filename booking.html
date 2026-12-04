@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Select events, venues, timings, and seats on BookMyShowcase.">
+  <title>Book Tickets — BookMyShowcase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="categories.html" class="navbar__brand" aria-label="BookMyShowcase Categories">
+        <img src="assets/logo.svg" alt="" class="navbar__logo" width="36" height="36">
+        <span>BookMy<span class="navbar__brand-accent">Showcase</span></span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Booking steps navigation">
+        <a href="categories.html" class="navbar__link">&larr; All Categories</a>
+        <a href="#events-section" id="nav-step-events" class="navbar__link">Events</a>
+        <a href="#venues-section" id="nav-step-venues" class="navbar__link">Venues</a>
+        <a href="#seats-section" class="navbar__link">Seats</a>
+        <a href="#checkout-section" class="navbar__link">Checkout</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span id="nav-user-pill" class="navbar__user-pill" hidden>
+          <span id="nav-user-name">User</span>
+          <span id="nav-user-role" class="navbar__role-badge">User</span>
+        </span>
+        <a href="categories.html" class="btn btn--secondary btn--sm">Categories</a>
+        <a href="admin.html" id="nav-admin-link" class="btn btn--secondary btn--sm" hidden>Admin Panel</a>
+        <button type="button" id="sign-out-btn" class="btn btn--secondary btn--sm">Sign Out</button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg id="theme-icon-moon" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle__label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-label="Booking progress">
+      <div class="container">
+        <ol class="flow-steps" aria-label="Ticket booking steps">
+          <li id="step-1" class="flow-step flow-step--active">
+            <span class="flow-step__num">1</span>
+            <span id="step-1-label">Choose Event</span>
+          </li>
+          <li id="step-2" class="flow-step">
+            <span class="flow-step__num">2</span>
+            <span id="step-2-label">Venue &amp; Timing</span>
+          </li>
+          <li id="step-3" class="flow-step">
+            <span class="flow-step__num">3</span>
+            <span>Select Seats</span>
+          </li>
+          <li id="step-4" class="flow-step">
+            <span class="flow-step__num">4</span>
+            <span>Confirm Pass</span>
+          </li>
+        </ol>
+
+        <!-- Step 1: Event Listing -->
+        <div id="events-section">
+          <div class="section-toolbar">
+            <div>
+              <span id="events-eyebrow" class="section__eyebrow">Step 1 &bull; Category</span>
+              <h1 id="events-heading" class="section__title">Select an Event</h1>
+            </div>
+            <div id="event-filters" class="filter-pills" role="group" aria-label="Filter events"></div>
+          </div>
+
+          <div id="events-grid" class="movies-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Venue & Slot List -->
+    <section id="venues-section" class="section section--alt" aria-labelledby="venues-heading">
+      <div class="container">
+        <div class="section-toolbar">
+          <div>
+            <span id="venues-eyebrow" class="section__eyebrow">Step 2 &bull; Venues &amp; Timings</span>
+            <h2 id="venues-heading" class="section__title">Choose Venue &amp; Timing</h2>
+            <p id="venues-subtitle" class="section__subtitle">
+              Pick an event above to unlock available venues and timings.
+            </p>
+          </div>
+        </div>
+
+        <div id="venues-placeholder" class="section-placeholder">
+          Select an event from Step 1 to view participating venues and live timings.
+        </div>
+
+        <div id="venues-list" class="theatres-list" hidden></div>
+      </div>
+    </section>
+
+    <!-- Step 3: Interactive Seat Selector -->
+    <section id="seats-section" class="section" aria-labelledby="seats-heading">
+      <div class="container">
+        <div class="section-toolbar">
+          <div>
+            <span class="section__eyebrow">Step 3 &bull; Interactive Seat Map</span>
+            <h2 id="seats-heading" class="section__title">Select Your Seats</h2>
+            <p id="seats-subtitle" class="section__subtitle">
+              Choose a venue and timing to load the interactive seating chart.
+            </p>
+          </div>
+        </div>
+
+        <div id="seats-placeholder" class="section-placeholder">
+          Select a venue and timing in Step 2 to pick your seats (up to 10 seats per booking).
+        </div>
+
+        <div id="seats-panel" class="seat-section__panel" hidden>
+          <div class="seat-legend" aria-label="Seat status legend">
+            <span class="seat-legend__item">
+              <span class="seat-legend__swatch" aria-hidden="true"></span>
+              <span id="legend-classic-label">Standard (Rows A–D)</span>
+            </span>
+            <span class="seat-legend__item">
+              <span class="seat-legend__swatch seat-legend__swatch--vip" aria-hidden="true"></span>
+              <span id="legend-vip-label">VIP (Rows E–F)</span>
+            </span>
+            <span class="seat-legend__item">
+              <span class="seat-legend__swatch seat-legend__swatch--selected" aria-hidden="true"></span>
+              <span>Selected</span>
+            </span>
+            <span class="seat-legend__item">
+              <span class="seat-legend__swatch seat-legend__swatch--booked" aria-hidden="true"></span>
+              <span>Booked</span>
+            </span>
+          </div>
+
+          <div class="screen-indicator" aria-hidden="true">
+            <div class="screen-indicator__arc"></div>
+            <p id="stage-direction-label" class="screen-indicator__label">STAGE / SCREEN THIS WAY</p>
+          </div>
+
+          <div class="seat-map-scroll">
+            <div id="seat-map" class="seat-map" role="group" aria-label="Seat selection grid"></div>
+          </div>
+
+          <p id="seat-feedback" class="seat-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Attendee Form & Live Order Summary -->
+    <section id="checkout-section" class="section section--alt" aria-labelledby="checkout-heading">
+      <div class="container">
+        <header class="section__header">
+          <span class="section__eyebrow">Step 4 &bull; Review &amp; Confirm</span>
+          <h2 id="checkout-heading" class="section__title">Complete Your Booking</h2>
+          <p class="section__subtitle">
+            Verify attendee name, selected seats, and transparent tax breakdown before generating your e-ticket.
+          </p>
+        </header>
+
+        <div class="booking__card">
+          <div class="booking__form-pane">
+            <h3 class="booking__pane-title">Attendee &amp; Selection Details</h3>
+            <p class="booking__pane-subtitle">Your selected event, venue, timing, and seats update automatically.</p>
+
+            <form id="booking-form" class="booking__form" novalidate>
+              <div class="form-field" id="field-full-name">
+                <label for="full-name" class="form-field__label">
+                  <span>Attendee Full Name</span>
+                  <span class="form-field__required">Min 3 characters</span>
+                </label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  class="form-field__input"
+                  placeholder="e.g. Aarav Sharma"
+                  autocomplete="name"
+                  minlength="3"
+                  required
+                  aria-describedby="full-name-error"
+                  aria-invalid="false"
+                >
+                <p id="full-name-error" class="form-field__error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <span class="form-field__label">Selected Event &amp; Venue</span>
+                <p id="checkout-selection-text" class="form-field__hint">
+                  No event or venue selected yet.
+                </p>
+              </div>
+
+              <div class="form-field">
+                <span class="form-field__label">
+                  <span>Selected Seats</span>
+                  <span id="checkout-seat-count" class="form-field__required">0 / 10 selected</span>
+                </span>
+                <div id="selected-seats-chips" class="selected-seats-chips">
+                  <span class="form-field__hint">No seats chosen yet.</span>
+                </div>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn btn--primary btn--full" disabled>
+                Confirm &amp; Generate E-Ticket
+              </button>
+            </form>
+          </div>
+
+          <aside class="booking__summary-pane" aria-label="Live order summary" aria-live="polite">
+            <div>
+              <div class="summary__header">
+                <h3 class="summary__title">Order Summary</h3>
+                <span id="summary-event-badge" class="summary__event-badge">No event selected</span>
+              </div>
+
+              <div class="summary__rows">
+                <div class="summary__row">
+                  <span id="summary-classic-label">Standard Seats (&times; 0)</span>
+                  <span id="summary-classic-total" class="summary__value">&#8377;0.00</span>
+                </div>
+                <div class="summary__row">
+                  <span id="summary-vip-label">VIP Seats (&times; 0)</span>
+                  <span id="summary-vip-total" class="summary__value">&#8377;0.00</span>
+                </div>
+                <div class="summary__row">
+                  <span>Service Fee (5%)</span>
+                  <span id="summary-service-fee" class="summary__value">&#8377;0.00</span>
+                </div>
+                <div class="summary__row">
+                  <span>GST (18%)</span>
+                  <span id="summary-gst" class="summary__value">&#8377;0.00</span>
+                </div>
+
+                <div class="summary__divider" aria-hidden="true"></div>
+
+                <div class="summary__total">
+                  <span class="summary__total-label">Grand Total</span>
+                  <span id="summary-grand-total" class="summary__total-value">&#8377;0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary__note">
+              Confirmed seats lock immediately for this timing and appear on your printable QR pass.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <p>&copy; 2026 BookMyShowcase. All rights reserved.</p>
+        <p><a href="categories.html" class="footer__link">&larr; Switch Event Category</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

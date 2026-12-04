@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookMyShowcase — Your confirmed event e-ticket with venue, timing, and seat numbers.">
+  <title>Booking Confirmed — BookMyShowcase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/confirmation.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/confirmation.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="categories.html" class="navbar__brand" aria-label="BookMyShowcase Home">
+        <img src="assets/logo.svg" alt="" class="navbar__logo" width="36" height="36">
+        <span>BookMy<span class="navbar__brand-accent">Showcase</span></span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="categories.html" class="navbar__link">All Categories</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" id="sign-out-btn" class="btn btn--secondary btn--sm">Sign Out</button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg id="theme-icon-moon" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle__label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirmation">
+    <div class="container confirmation__container">
+      <section id="empty-state" class="empty-state" role="status" aria-live="polite" hidden>
+        <h1 class="empty-state__title">No Active Booking Found</h1>
+        <p class="empty-state__message" id="empty-state-message">
+          We couldn&rsquo;t find any ticket details in this session. Redirecting you back&hellip;
+        </p>
+        <a href="categories.html" id="empty-return-link" class="btn btn--primary">Explore Event Categories</a>
+      </section>
+
+      <section id="confirmation-status" class="confirmation__status" aria-live="polite" hidden>
+        <div class="checkmark" aria-hidden="true">
+          <svg class="checkmark__svg" viewBox="0 0 52 52">
+            <circle class="checkmark__circle" cx="26" cy="26" r="24" />
+            <path class="checkmark__check" fill="none" d="M15 27l7 7 15-15" />
+          </svg>
+        </div>
+        <h1 class="confirmation__title">Booking Confirmed!</h1>
+        <p class="confirmation__subtitle">
+          Your seats are locked and your digital pass is ready for entry.
+        </p>
+      </section>
+
+      <article id="ticket-card" class="ticket-card" aria-label="Digital event e-ticket" hidden>
+        <div class="ticket-card__banner">
+          <span id="ticket-brand-label" class="ticket-card__brand">BookMyShowcase &bull; Official E-Ticket</span>
+          <span id="ticket-tag" class="ticket-card__badge">Confirmed</span>
+        </div>
+
+        <div class="ticket-card__body">
+          <div class="ticket-card__details">
+            <div class="ticket-card__event-header">
+              <img id="ticket-category-icon" src="assets/logo.svg" alt="" class="ticket-card__event-icon" width="52" height="52">
+              <div>
+                <h2 id="ticket-event-title" class="ticket-card__event-name">Event</h2>
+                <p id="ticket-booking-id" class="ticket-card__booking-id">BMS-00000000-0000</p>
+              </div>
+            </div>
+
+            <div class="ticket-card__meta-grid">
+              <div class="ticket-card__meta-item">
+                <span class="ticket-card__meta-label">Attendee Name</span>
+                <span id="ticket-attendee-name" class="ticket-card__meta-value">-</span>
+              </div>
+              <div class="ticket-card__meta-item">
+                <span id="ticket-venue-label" class="ticket-card__meta-label">Venue</span>
+                <span id="ticket-venue-name" class="ticket-card__meta-value">-</span>
+              </div>
+              <div class="ticket-card__meta-item">
+                <span id="ticket-slot-label" class="ticket-card__meta-label">Timing</span>
+                <span id="ticket-showtime" class="ticket-card__meta-value">-</span>
+              </div>
+              <div class="ticket-card__meta-item">
+                <span class="ticket-card__meta-label">Selected Seats</span>
+                <span id="ticket-seats" class="ticket-card__meta-value">-</span>
+              </div>
+              <div class="ticket-card__meta-item">
+                <span class="ticket-card__meta-label">Quantity</span>
+                <span id="ticket-quantity" class="ticket-card__meta-value">-</span>
+              </div>
+              <div class="ticket-card__meta-item">
+                <span class="ticket-card__meta-label">Booked On</span>
+                <span id="ticket-date-time" class="ticket-card__meta-value">-</span>
+              </div>
+            </div>
+
+            <div class="ticket-card__breakdown" aria-label="Payment breakdown">
+              <div class="ticket-card__price-row">
+                <span id="ticket-subtotal-label">Seat Subtotal</span>
+                <span id="ticket-subtotal-value">&#8377;0.00</span>
+              </div>
+              <div class="ticket-card__price-row">
+                <span>Service Fee (5%)</span>
+                <span id="ticket-service-fee">&#8377;0.00</span>
+              </div>
+              <div class="ticket-card__price-row">
+                <span>GST (18%)</span>
+                <span id="ticket-gst">&#8377;0.00</span>
+              </div>
+              <div class="ticket-card__price-row ticket-card__price-row--total">
+                <span>Total Paid</span>
+                <span id="ticket-grand-total">&#8377;0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ticket-card__stub" aria-label="Ticket QR code">
+            <div id="ticket-qr" class="ticket-card__qr" role="img" aria-label="QR code for ticket verification"></div>
+            <p class="ticket-card__stub-title">Scan at Entry</p>
+            <p id="ticket-stub-id" class="ticket-card__stub-hint">Pass ID</p>
+          </aside>
+        </div>
+      </article>
+
+      <div id="confirmation-actions" class="confirmation__actions" hidden>
+        <a href="categories.html" class="btn btn--secondary" id="book-another-btn">Book Another Event</a>
+        <button type="button" id="print-ticket-btn" class="btn btn--primary">Print Ticket</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <p>&copy; 2026 BookMyShowcase. All rights reserved.</p>
+        <p>Keep your booking ID handy for venue support.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

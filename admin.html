@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookMyShowcase Admin Portal — Manage all event categories, venues, timings, and customer seat bookings.">
+  <title>Admin Dashboard — BookMyShowcase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="admin.html" class="navbar__brand" aria-label="BookMyShowcase Admin">
+        <img src="assets/logo.svg" alt="" class="navbar__logo" width="36" height="36">
+        <span>BookMy<span class="navbar__brand-accent">Showcase</span></span>
+      </a>
+
+      <div class="navbar__actions">
+        <span id="nav-admin-pill" class="navbar__user-pill" hidden>
+          <span id="nav-admin-name">Admin</span>
+          <span class="navbar__role-badge">Admin</span>
+        </span>
+        <a href="categories.html" class="btn btn--secondary btn--sm">User View</a>
+        <button type="button" id="sign-out-btn" class="btn btn--secondary btn--sm">Sign Out</button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg id="theme-icon-moon" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle__label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-header">
+    <div class="container admin-header__inner">
+      <div>
+        <span class="section__eyebrow">Operations Control</span>
+        <h1 class="admin-header__title">Admin Dashboard</h1>
+        <p class="admin-header__subtitle">
+          Manage Movies, Concerts, Stand-Up Comedy, Tech Conferences, Sports Matches, Theatre Plays, venues, and bookings.
+        </p>
+      </div>
+      <div class="admin-header__actions">
+        <button type="button" id="reset-demo-btn" class="btn btn--secondary btn--sm">Reset Demo Data</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" aria-label="Dashboard metrics">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <p class="kpi-card__label">Total Bookings</p>
+            <p id="kpi-bookings" class="kpi-card__value">0</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-card__label">Seats Sold</p>
+            <p id="kpi-seats" class="kpi-card__value">0</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-card__label">Total Revenue</p>
+            <p id="kpi-revenue" class="kpi-card__value">&#8377;0.00</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-card__label">Events / Venues</p>
+            <p id="kpi-catalog" class="kpi-card__value">0 / 0</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-label="Manage events and venues">
+      <div class="container admin-grid">
+        <!-- Manage Events Across Categories -->
+        <article class="admin-panel">
+          <h2 class="admin-panel__title">Events &amp; Shows Management</h2>
+          <p class="admin-panel__subtitle">Add or remove events for any category.</p>
+
+          <form id="add-event-form" class="admin-form admin-form--two-col" novalidate>
+            <div class="form-field">
+              <label for="event-category" class="form-field__label">Category</label>
+              <select id="event-category" class="form-field__select" required></select>
+            </div>
+            <div class="form-field">
+              <label for="event-title" class="form-field__label">Event Title</label>
+              <input type="text" id="event-title" class="form-field__input" placeholder="e.g. Solar Horizon" required>
+            </div>
+            <div class="form-field">
+              <label for="event-subtype" class="form-field__label">Genre / Track</label>
+              <input type="text" id="event-subtype" class="form-field__input" placeholder="e.g. Sci-Fi / AI" required>
+            </div>
+            <div class="form-field">
+              <label for="event-filter" class="form-field__label">Tag / Language</label>
+              <input type="text" id="event-filter" class="form-field__input" placeholder="e.g. English" required>
+            </div>
+            <div class="form-field">
+              <label for="event-duration" class="form-field__label">Duration</label>
+              <input type="text" id="event-duration" class="form-field__input" placeholder="e.g. 2h 15m" required>
+            </div>
+            <div class="form-field">
+              <label for="event-price" class="form-field__label">Base Price (&#8377;)</label>
+              <input type="number" id="event-price" class="form-field__input" min="100" max="10000" value="500" required>
+            </div>
+            <div class="admin-form__full">
+              <button type="submit" class="btn btn--primary btn--sm">Add Event</button>
+              <p id="event-form-status" class="admin-status-msg" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div id="admin-events-list" class="admin-list"></div>
+        </article>
+
+        <!-- Manage Venues Across Categories -->
+        <article class="admin-panel">
+          <h2 class="admin-panel__title">Venues &amp; Timings Management</h2>
+          <p class="admin-panel__subtitle">Add theatres, stadiums, clubs, or convention halls per category.</p>
+
+          <form id="add-venue-form" class="admin-form admin-form--two-col" novalidate>
+            <div class="form-field">
+              <label for="venue-category" class="form-field__label">Category</label>
+              <select id="venue-category" class="form-field__select" required></select>
+            </div>
+            <div class="form-field">
+              <label for="venue-name" class="form-field__label">Venue Name</label>
+              <input type="text" id="venue-name" class="form-field__input" placeholder="e.g. Grand Civic Arena" required>
+            </div>
+            <div class="form-field">
+              <label for="venue-location" class="form-field__label">Location</label>
+              <input type="text" id="venue-location" class="form-field__input" placeholder="e.g. Central Plaza" required>
+            </div>
+            <div class="form-field">
+              <label for="venue-screen" class="form-field__label">Hall / Stage Type</label>
+              <input type="text" id="venue-screen" class="form-field__input" placeholder="e.g. IMAX / Main Stage" required>
+            </div>
+            <div class="form-field admin-form__full">
+              <label for="venue-showtimes" class="form-field__label">Timings / Slots (comma-separated)</label>
+              <input type="text" id="venue-showtimes" class="form-field__input" value="10:30 AM, 02:00 PM, 06:30 PM, 09:45 PM" required>
+            </div>
+            <div class="admin-form__full">
+              <button type="submit" class="btn btn--primary btn--sm">Add Venue</button>
+              <p id="venue-form-status" class="admin-status-msg" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div id="admin-venues-list" class="admin-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bookings-table-heading">
+      <div class="container">
+        <article class="admin-panel">
+          <h2 id="bookings-table-heading" class="admin-panel__title">Customer Bookings</h2>
+          <p class="admin-panel__subtitle">All confirmed ticket reservations and seat assignments across all categories.</p>
+
+          <div id="admin-bookings-empty" class="section-placeholder" hidden>
+            No customer bookings yet. Switch to User View to place a test booking.
+          </div>
+
+          <div id="admin-bookings-wrap" class="table-wrap" hidden>
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Attendee</th>
+                  <th>Category</th>
+                  <th>Event</th>
+                  <th>Venue &amp; Timing</th>
+                  <th>Seats</th>
+                  <th>Total</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__bottom">
+        <p>&copy; 2026 BookMyShowcase Admin Portal.</p>
+        <p>Changes persist in browser localStorage.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
